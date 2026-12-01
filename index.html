@@ -213,7 +213,7 @@ html:not(.ready) :is(.hero h1,.hero .lead,.hero .cta-row,.hero .meta,.photo){ani
 </div>
 </div>
 <div class="player rv">
-<div class="stage" id="stage"><div class="poster" id="poster"><b>7</b><span>Ceria Berhitung!</span><button class="btn" id="play" type="button">▶ Mulai main</button></div><button class="xfs" id="xfs" type="button">✕ Keluar</button><div class="pad" id="pad"><div><button data-k="left" type="button">◀</button><button data-k="right" type="button">▶</button></div><div><button data-k="up" type="button">▲</button><button data-k="act" type="button">●</button></div></div></div>
+<div class="stage" id="stage"><div class="poster" id="poster"><b>7</b><span>Ceria Berhitung!</span><button class="btn" id="play" type="button">▶ Mulai main</button></div><button class="xfs" id="xfs" type="button">✕ Keluar</button><div class="pad" id="pad"><div><button data-k="left" type="button">◀</button><button data-k="right" type="button">▶</button></div><div><button data-k="act" type="button">●</button></div></div></div>
 <div class="pbar"><span>Klik layar game dulu supaya kontrol keyboard aktif. Di HP, miringkan layar.</span><button class="btn ghost" id="fs" type="button">⛶ Layar penuh</button></div>
 </div>
 <ol class="rules">
@@ -389,10 +389,10 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&pseudo)leav
 })();
 
 (function(){
-var KEYS={left:["ArrowLeft",37],right:["ArrowRight",39],up:["ArrowUp",38],act:[" ",32]};
+var KEYS={left:["a",65],right:["d",68],act:[" ",32]};
 var pad=$("pad"),down={};
 function send(type,k){var f=document.querySelector("#stage iframe");if(!f)return;var d;try{d=f.contentDocument}catch(e){return}if(!d)return;var a=KEYS[k];
-var ev=new KeyboardEvent(type,{key:a[0],code:a[0]===" "?"Space":a[0],keyCode:a[1],which:a[1],bubbles:true,cancelable:true});
+var ev=new KeyboardEvent(type,{key:a[0],code:a[0]===" "?"Space":"Key"+a[0].toUpperCase(),keyCode:a[1],which:a[1],bubbles:true,cancelable:true});
 try{Object.defineProperty(ev,"keyCode",{get:function(){return a[1]}});Object.defineProperty(ev,"which",{get:function(){return a[1]}})}catch(e){}
 d.dispatchEvent(ev)}
 pad.querySelectorAll("button").forEach(function(b){var k=b.dataset.k;
